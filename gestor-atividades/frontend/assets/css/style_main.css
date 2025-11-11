@@ -1,0 +1,482 @@
+/* ====== Reset básico ====== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(#f2f2ff, #98c9ea, #45bbea);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    color: #222;
+}
+
+/* ===== Cabeçalho ===== */
+#header_atividades {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #0c72df, #1a8cff);
+    padding: 20px 40px;
+    width: 100%;
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    z-index: 100;
+}
+
+.header_main h1 {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.header_main nav button {
+    background-color: #fff;
+    color: #0c72df;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 25px;
+    margin-left: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.header_main nav button:hover {
+    background-color: #e6e6e6;
+    transform: translateY(-2px);
+}
+
+/* Botão Nova Atividade */
+#create-activity-btn {
+    background: linear-gradient(90deg, #28a745, #3cd070);
+    color: white;
+    font-weight: 600;
+    border-radius: 25px;
+    padding: 10px 22px;
+    border: none;
+    box-shadow: 0 3px 10px rgba(40, 167, 69, 0.3);
+    transition: all 0.3s ease;
+}
+#create-activity-btn:hover {
+    background: linear-gradient(90deg, #218838, #34b762);
+    transform: translateY(-2px);
+}
+
+/* ===== Lista de atividades ===== */
+.container_atividades {
+    padding: 140px 20px 60px;
+    max-width: 900px;
+    margin: 0 auto;
+    list-style-type: none;
+}
+
+/* Para remover os marcadores de lista da sua lista de atividades */
+#activity-list {
+    list-style-type: none;
+}
+
+/* ===== Estrutura do card ===== */
+.activity-item {
+    background-color: #fff;
+    margin-bottom: 15px;
+    padding: 18px 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.activity-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* Linha principal */
+.activity-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Informações */
+.activity-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Ações */
+.activity-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Status (Atualizado com Sombra e Background) */
+.status {
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    
+    /* Estilos base da sombra */
+    padding: 2px 8px; 
+    border-radius: 6px; 
+    display: inline-block; 
+}
+
+/* Sombra e cor para CONCLUÍDA */
+.status.concluida {
+    color: #fff; 
+    background-color: #28a745; 
+    box-shadow: 0 1px 4px rgba(40, 167, 69, 0.4); 
+    margin-right: 20px;
+}
+
+/* Sombra e cor para PENDENTE */
+.status.pendente {
+    color: #fff; 
+    background-color: #dc3545; 
+    box-shadow: 0 1px 4px rgba(220, 53, 69, 0.4);
+    margin-right: 24px;
+}
+
+/* ===== Botões (Estilos Base Comuns) ===== */
+.edit-btn, .delete-btn, .reprogram-btn {
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* ------------------------------------------- */
+/* EDITAR (SUTIL - ÍCONE/TEXTO) */
+/* ------------------------------------------- */
+.edit-btn {
+    background: none; 
+    color: #277cf3; 
+    padding: 8px; 
+    font-size: 1.1rem; 
+}
+
+.edit-btn:hover {
+    background-color: #f0f8ff; 
+    color: #0c72df; 
+    transform: none; 
+}
+
+/* ------------------------------------------- */
+/* EXCLUIR (SUTIL - ÍCONE/TEXTO) */
+/* ------------------------------------------- */
+.delete-btn {
+    background: none; 
+    color: #e53935; 
+    padding: 8px; 
+    font-size: 1.1rem; 
+}
+
+.delete-btn:hover {
+    background-color: #ffeaea; 
+    color: #c82333; 
+    transform: none;
+}
+
+/* ------------------------------------------- */
+/* REPROGRAMAR (OPÇÃO LINK DE TEXTO SUTIL) */
+/* ------------------------------------------- */
+/* ------------------------------------------- */
+/* REPROGRAMAR (MELHORADO: Botão de Texto Flutuante Sutil) */
+/* ------------------------------------------- */
+.reprogram-btn {
+    background: none; 
+    
+    /* Cor do texto: Azul principal */
+    color: #0c72df; 
+    border: none; 
+    
+    /* Adiciona um padding leve para o clique */
+    padding: 4px 8px; 
+    
+    /* Borda sutilmente arredondada */
+    border-radius: 6px; 
+    
+    /* Remove o sublinhado, confiando no hover para indicar que é clicável */
+    text-decoration: none; 
+    
+    /* Margem para separar do título */
+    margin-left: 10px; 
+    
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.reprogram-btn:hover {
+    /* Fundo suave na cor azul claro */
+    background-color: #e6f2ff; 
+    
+    /* Mantém a cor do texto */
+    color: #0c72df; 
+    
+    /* Remove o efeito de subir (transform: none) */
+    transform: none; 
+}
+
+/* ===== Modal ===== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Conteúdo do modal */
+.modal-content {
+    background: #fff;
+    padding: 30px 40px;
+    width: 90%;
+    max-width: 450px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    position: relative;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.9);}
+    to {opacity: 1; transform: scale(1);}
+}
+
+/* Fechar */
+.close-button {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #aaa;
+    transition: color 0.2s;
+}
+.close-button:hover {
+    color: #dc3545;
+}
+
+/* Campos */
+#activity-form input:not([type="hidden"]),
+#activity-form textarea,
+#activity-form select {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-sizing: border-box;
+    font-size: 1rem;
+}
+
+/* Textarea */
+#activity-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Botão Salvar */
+#save-activity-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, #28a745, #3cd070);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+#save-activity-btn:hover {
+    background: linear-gradient(90deg, #218838, #34b762);
+}
+
+/* Labels */
+#activity-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #444;
+}
+
+/* ===== Modal Reprogramar ===== */
+.modal2 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+#reprogram-modal .modal-content2 {
+    background: #fff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    width: 400px;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content2 h2 {
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: #333;
+}
+
+#reprogram-modal #new-due-date {
+    width: 100%;
+    padding: 10px;
+    margin-top: 20px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+/* Botão Reagendar (no modal) */
+.btn_reagendar {
+    background: linear-gradient(90deg, #28a745, #3cd070);
+    border: none;
+    color: white;
+    font-weight: 700;
+    padding: 10px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.btn_reagendar:hover {
+    background: linear-gradient(90deg, #218838, #34b762);
+    transform: translateY(-2px);
+}
+
+/* ===== Alerta ===== */
+.alerta {
+    margin-top: 10px;
+    margin-bottom: 15px;
+    padding: 12px 18px;
+    background-color: #fff6d6;
+    border-left: 5px solid #ffc107;
+    border-radius: 10px;
+    font-weight: 600;
+    color: #333;
+    animation: fadeInDown 0.4s ease;
+}
+.alerta.expirada {
+    border-left-color: #e53935;
+    color: #e3220d;
+    margin-bottom: 20px;
+}
+
+@keyframes fadeInDown {
+    from {opacity: 0; transform: translateY(-10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+
+/* ===== ESTILO PARA A ÁREA DE FILTRO (Melhorado) ===== */
+.activity-filters {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding: 10px 0;
+}
+
+/* Estilo para o label */
+.activity-filters label {
+    font-weight: 600;
+    color: #333; 
+    font-size: 16px;
+}
+
+/* Estilo para o campo de seleção (dropdown) */
+#filter-select {
+    padding: 10px 18px;
+    border: 1px solid #0c72df; 
+    border-radius: 25px; 
+    font-size: 1rem;
+    font-weight: 600;
+    color: #0c72df; 
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); 
+    cursor: pointer;
+
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230c72df'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px;
+    padding-right: 40px; 
+
+    transition: all 0.3s ease;
+}
+
+#filter-select:hover {
+    border-color: #1a8cff; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+}
+
+/* Estilizando as opções (opcional, mas bom para garantir a consistência) */
+#filter-select option {
+    font-weight: normal;
+    color: #222;
+}
+
+/* ================================================= */
+/* ESTILO: DESCRIÇÃO SUTIL DA ATIVIDADE */
+/* ================================================= */
+.activity-description {
+    /* COR ATUALIZADA para #999 para mais sutileza */
+    color: #999;
+
+    /* Fonte menor que o título (16px em .activity-info) */
+    font-size: 14px;
+
+    /* Peso da fonte mais leve */
+    font-weight: 400;
+
+    /* Espaçamento acima da descrição, separando-a da linha principal */
+    margin-top: 5px;
+
+    /* Limita o texto a uma linha */
+    white-space: nowrap;
+    
+    /* Esconde o texto que excede o limite */
+    overflow: hidden;
+    
+    /* Adiciona reticências (...) ao final do texto truncado */
+    text-overflow: ellipsis;
+    
+    /* Garante que a descrição não interfira no flexbox da linha principal */
+    width: 100%;
+    display: block;
+}
+

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestor de Atividades - Principal</title>
+    <link rel="stylesheet" href="assets/css/style_main.css">
+</head>
+<body class="body_login">   
+    
+    <header class="header_main" id="header_atividades">
+        <h1>Minhas Atividades</h1>
+        <nav>
+            <button id="create-activity-btn">Nova Atividade</button>
+            <button id="credits-btn">Créditos</button> 
+            <button id="logout-btn">Sair</button>
+        </nav>
+    </header>
+
+    <div class="container_atividades">
+        
+        <div class="activity-filters">
+            <label for="filter-select">Filtrar:</label> 
+            <select id="filter-select">
+                <option value="all">Todas as Atividades</option>
+                <option value="pendente">Pendentes</option>
+                <option value="expirada">Expiradas</option>
+                <option value="concluída">Concluídas</option>
+            </select>
+        </div>
+        <ul id="activity-list">
+            </ul>
+    </div>
+    
+    <div id="activity-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2 id="modal-title"></h2>
+            <form id="activity-form">
+                <input type="hidden" id="activity-id">
+                <input type="text" id="activity-title" placeholder="Título" required>
+                <textarea id="activity-description" placeholder="Descrição"></textarea>
+                <input type="date" id="activity-due-date" required>
+                <label for="activity-status">Status:</label>
+                <select id="activity-status" required>
+                    <option value="pendente">Pendente</option>
+                    <option value="concluída">Concluída</option>
+                </select>
+                <button type="submit" id="save-activity-btn">Salvar</button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="alert-popup" class="popup-overlay" style="display:none;">
+        <div class="popup-content">
+            <h2>⚠️ Atividades com Pendências</h2>
+            <div id="alert-list"></div>
+            <button id="close-alert-btn">Fechar</button>
+        </div>
+    </div>
+
+    <div id="reprogram-modal" class="modal2" >
+        <div class="modal-content2">
+            <span class="close-button" id="close-reprogram-modal">&times;</span>
+            <h2 id="reprogram-modal-title">Reprogramar Data</h2>
+            <form id="reprogram-form">
+                <input type="hidden" id="reprogram-activity-id">
+                
+                <label for="new-due-date" class="text_reagendar">Nova Data de Entrega:</label>
+                <input type="date" id="new-due-date" required>
+                
+                <button type="submit" class="btn_reagendar">Confirmar Nova Data</button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="description-modal" class="modal-desc" style="display:none;">
+        <div class="modal-content-desc">
+            <span class="close-button-desc">&times;</span>
+            <h2 id="description-modal-title"></h2>
+            <p id="activity-description-content"></p>
+        </div>
+    </div>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

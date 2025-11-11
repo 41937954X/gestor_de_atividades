@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestor de Atividades - Login</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="body_login">
+    
+    <div class="login-page-container">
+        
+        <div class="form-side">
+               <h1>Gestor de Atividades</h1>
+            
+            <div id="auth-forms">
+                <form id="login-form">
+                    <h2>Login</h2>
+                    <div id="login-message" class="message"></div>
+                    <input type="text" id="login-username" placeholder="Usuário" required>
+                    <input type="password" id="login-password" placeholder="Senha" required>
+                    <button type="submit" class="btn_login">Entrar</button>
+                    <p class="text_conta" >Não tem uma conta ? <a href="#" id="show-register">Cadastre-se</a></p>
+                </form>
+
+                <form id="register-form" style="display:none;">
+                    <h2>Cadastro</h2>
+                    <div id="register-message" class="message"></div>
+                    <input type="text" id="reg-firstname" placeholder="Nome" required>
+                    <input type="text" id="reg-lastname" placeholder="Sobrenome" required>
+                    <input type="date" id="reg-birthdate" required> <input type="text" id="reg-username" placeholder="Usuário" required>
+                    <input type="password" id="reg-password" placeholder="Senha" required>
+                    <button type="submit" class="btn_register">Registrar</button>
+                    <p class="text_register">Já tem uma conta? <a href="#" id="show-login">Faça login</a></p>
+                </form>
+            </div>
+        </div>
+        
+        <div class="illustration-side">
+            <img src="assets/img/login2.png" alt="Ilustração de agenda e tarefas para o Gestor de Atividades">
+            
+        </div>
+
+    </div>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

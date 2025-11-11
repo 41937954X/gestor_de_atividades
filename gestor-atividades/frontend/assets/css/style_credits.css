@@ -1,0 +1,83 @@
+/* CONTAINER PRINCIPAL (BODY) */
+body {
+     background: linear-gradient(
+        to top,        /* Direção: começa na parte inferior (bottom) e vai para o topo (top) */
+        #45bbea,
+           #98c9ea,    /* Cor de início na parte inferior (seu azul escuro) */
+        #f2f2f2        /* Cor de fim no topo (branco puro) */
+    );
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fonte moderna sem serifa */
+    color: #333; /* Cor de texto mais suave */
+    
+    /* Configuração de Centralização (já funcional do passo anterior) */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+/* CONTAINER DO CONTEÚDO (.container) */
+.container {
+    max-width: 450px;
+    padding: 50px 30px; /* Mais padding interno para 'respiro' */
+    background-color: #ffffff; /* Fundo branco puro para destaque */
+    border-radius: 12px; /* Cantos mais arredondados */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Sombra suave para flutuar */
+    text-align: center;
+    border: 1px solid #e0e0e0; /* Borda fina e sutil */
+}
+
+/* TÍTULO H1 */
+.container h1 {
+    font-size: 2.5em;
+    font-weight: bold; 
+    color: #2677d4; 
+    margin-bottom: 30px; /* Mais espaço após o título */
+}
+
+/* DESTAQUE "Desenvolvido por:" */
+.container p {
+    display: inline-block;
+    background-color: #2677d4; /* Azul escuro da navbar */
+    color: white;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-size: 1em;
+    font-weight: bold;
+    margin-bottom: 25px; /* Espaço antes dos nomes */
+}
+
+/* LISTA DE NOMES (UL/LI) */
+.container ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto 30px auto; /* Centraliza o bloco da lista e adiciona espaço inferior */
+    max-width: 300px;
+}
+
+.container ul li {
+    font-size: 1.1em;
+    font-weight: bold; /* Fonte mais leve */
+    color: #555;
+    line-height: 1.8; /* Aumenta a distância entre os nomes */
+}
+
+/* BOTÃO DE VOLTAR */
+.btn_credits {
+    background-color: #28a745; /* Seu verde atual, mas vamos aprimorá-lo */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px; /* Mais arredondado */
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.4); /* Sombra que combina com o verde */
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn_credits:hover {
+    background-color: #218838;
+    box-shadow: 0 6px 15px rgba(40, 167, 69, 0.5);
+}
